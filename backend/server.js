@@ -47,6 +47,10 @@ app.post('/login', async (req, res) => {
 });
 
 const auth = require ('./middlewares/auth');
-app.get('/protected', auth, (req, res) => {
-    res.send('This is a protected route.');
-})
+// app.get('/protected', auth, (req, res) => {
+//     res.send('This is a protected route.');
+// })
+
+app.get('/dashboard', auth, (req, res) => {
+    res.send('This is your dashboard. Only authenticated users can see this!');
+});
