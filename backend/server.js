@@ -15,18 +15,6 @@ mongoose.connect(process.env.MONGO_URI)
 
 app.listen(5000, () => console.log('Server running on port 5000'));
 
-// Testing user route connection with MongoDB and Postman
-// const User = require('./models/User');
-// app.post('/test-register', async (req, res) => {
-//   try {
-//     const user = new User(req.body);
-//     await user.save();
-//     res.status(201).send('User registered!');
-//   } catch (err) {
-//     res.status(400).send(err);
-//   }
-// });
-
 app.post('/register', async (req, res) => {
     try {
         const user = new User(req.body);
@@ -57,3 +45,8 @@ app.post('/login', async (req, res) => {
     console.log('Generated token:', token);
     res.send({ token });
 });
+
+const auth = require ('./middlewares/auth');
+app.get('/protected', auth, (req, res) => {
+    res.send('This is a protected route.');
+})
