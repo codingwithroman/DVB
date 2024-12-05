@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate for redirection
+import './Dashboard.css';
+import { Link } from 'react-router-dom';
 
 const Dashboard = () => {
     const [message, setMessage] = useState('');
@@ -16,8 +18,14 @@ const Dashboard = () => {
     }, [navigate]);
 
     return (
-    <div>
+    <div className='dashboard-wrapper'>
         <h2>{message}</h2>
+        <nav>
+            <ul>
+                <li><Link to ='/verhuizingen'>Verhuizingen</Link></li>
+                <li><Link to ='/klanten'>Klanten</Link></li>
+            </ul>
+        </nav>
     </div>
     );
 };

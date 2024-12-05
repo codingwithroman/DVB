@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import './Login.css'
 
 const Login = () => {
     const [username, setUsername] = useState('');
@@ -20,11 +21,13 @@ const Login = () => {
     };
 
     return (
-        <form onSubmit={handleSubmit}>
-            <input type='text' placeholder='Username' onChange={(e) => setUsername(e.target.value)} />
-            <input type='password' placeholder='Password' onChange={(e) => setPassword(e.target.value)} />
-            <button type='submit'>Login</button>
-        </form>
+        <div className='login-wrapper'>
+            <form onSubmit={handleSubmit} className='login-form'>
+                <input type='text' placeholder='Username' onChange={(e) => setUsername(e.target.value)} />
+                <input type='password' placeholder='Password' onChange={(e) => setPassword(e.target.value)} />
+                <button type='submit'>Login</button>
+            </form>
+        </div>
     )
 }
 

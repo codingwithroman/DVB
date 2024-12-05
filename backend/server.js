@@ -4,6 +4,8 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const User = require('./models/User');
 const bcrypt = require('bcrypt');
+const auth = require('./middlewares/auth');
+const jwt = require('jsonwebtoken');
 
 const app = express();
 app.use(cors());
@@ -25,7 +27,6 @@ app.post('/register', async (req, res) => {
     }
 });
 
-const jwt = require('jsonwebtoken');
 
 app.post('/login', async (req, res) => {
     const { username, password } = req.body;
@@ -46,11 +47,16 @@ app.post('/login', async (req, res) => {
     res.send({ token });
 });
 
-const auth = require ('./middlewares/auth');
-// app.get('/protected', auth, (req, res) => {
-//     res.send('This is a protected route.');
-// })
-
+// server side verification protected routes
 app.get('/dashboard', auth, (req, res) => {
     res.send('This is your dashboard. Only authenticated users can see this!');
+});
+
+app.get('/verhuizingen', auth, (req, res) => {
+    console.log('Verhuizingen route accessed');
+    res.send('This is the verhuizingen page. Only authenticated users can see this!');
+});
+
+app.get('/klanten', auth, (req, res) => {
+    res.send('This is the klanten page. Only authenticated users can see this!');
 });
