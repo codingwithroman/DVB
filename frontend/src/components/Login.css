@@ -50,6 +50,7 @@ body {
     font-size: 1rem;
     cursor: pointer;
     transition: background-color 0.3s;
+    font-weight: 500;
   }
   
   .login-form button:hover {

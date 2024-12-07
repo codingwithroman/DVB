@@ -6,14 +6,47 @@ const User = require('./models/User');
 const bcrypt = require('bcrypt');
 const auth = require('./middlewares/auth');
 const jwt = require('jsonwebtoken');
+const bodyParser = require('body-parser');
+const soap = require('strong-soap').soap;
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(bodyParser.json());
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('MongoDB connected'))
     .catch(err => console.log(err));
+
+const url = 'https://soap.e-boekhouden.nl/soap.asmx?wsdl';
+const requestArgs = {
+    Username: process.env.EBOEKHOUDEN_USERNAME,
+    SecurityCode1: process.env.EBOEKHOUDEN_SECURITY_CODE_1,
+    SecurityCode2: process.env.EBOEKHOUDEN_SECURITY_CODE_2
+};
+const options = {
+    envelopeKey: "soap",
+    wsdl_options: {
+        xmlKey: "$xml",
+        overrideRootElement: {
+            namespace: "xmlns:soap",
+        },
+    },
+};
+
+let sessionID;
+
+soap.createClient(url, options, function (err, client) {
+    if (err) throw err;
+
+    client.OpenSession(requestArgs, function (err, result) {
+        if (err) throw err;
+        sessionID = result.OpenSessionResult.SessionID;
+        console.log("Session started: ", sessionID);
+    });
+});
+
+
 
 app.listen(5000, () => console.log('Server running on port 5000'));
 
@@ -58,5 +91,65 @@ app.get('/verhuizingen', auth, (req, res) => {
 });
 
 app.get('/klanten', auth, (req, res) => {
-    res.send('This is the klanten page. Only authenticated users can see this!');
+    console.log('Klanten route accessed');
+
+    soap.createClient(url, options, function (err, client) {
+        if (err) return res.status(500).send({ error: "SOAP Client Error" });
+    
+        client.GetRelaties(
+            {
+                SessionID: sessionID,
+                SecurityCode2: requestArgs.SecurityCode2,
+                cFilter: {}, // Optional filter for relations
+            },
+            function (err, result) {
+                if (err) {
+                    console.error('API Error:', err);
+                    return res.status(500).send({ error: "API Error", details: err });
+                }
+        
+                const relations = result.GetRelatiesResult.Relaties?.cRelatie || [];
+                // console.log('Fetched relations:', relations); // Log fetched relations for debugging
+                res.json(relations);
+                }
+        );
+    });
+});
+
+// update relatie route
+app.put('/klanten/update', auth, (req, res) => {
+    console.log("Update route accessed, payload:", req.body);
+    
+    const { ID, Code, Bedrijf, Adres, Plaats, Telefoon, Email } = req.body;
+
+    soap.createClient(url, options, function (err, client) {
+        if (err) return res.status(500).send({ error: "SOAP Client Error" });
+
+        const updateParams = {
+            SessionID: sessionID,
+            SecurityCode2: requestArgs.SecurityCode2,
+            oRel: {
+                ID: req.body.ID,
+                Code: req.body.Code,
+                Bedrijf: req.body.Bedrijf,
+                Adres: req.body.Adres,
+                Plaats: req.body.Plaats,
+                Telefoon: req.body.Email,
+                Email: req.body.Email,
+                BP: "P",
+            },
+        };
+
+        console.log("Sending update parameters to SOAP API:", updateParams);
+
+        client.UpdateRelatie(updateParams, (err, result) => {
+            if (err) {
+                console.error("API Error: ", err);
+                return res.status(500).send({ error: "API Error", details: err });
+            }
+
+            console.log("Update Relation:", result);
+            res.json({ message: "Relation updated succesfully", result });
+        });
+    });
 });
