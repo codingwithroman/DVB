@@ -3,6 +3,7 @@ import './Verhuizingen.css';
 import useAuth from './useAuth';
 import { useEffect } from 'react';
 import axios from 'axios';
+import Header from './Header';
 
 
 function Verhuizingen() {
@@ -26,8 +27,11 @@ function Verhuizingen() {
     }, []);
 
     return (
-        <div className="verhuizingen-wrapper">
-            <h2>Verhuizingen</h2>
+        <div>
+            <Header />
+            <div className="verhuizingen-wrapper">
+                <h2>Verhuizingen</h2>
+            </div>
         </div>
     );
 }

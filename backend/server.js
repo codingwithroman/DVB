@@ -77,7 +77,7 @@ app.post('/login', async (req, res) => {
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
     console.log('Generated token:', token);
-    res.send({ token });
+    res.send({ token, firstName: user.firstName });
 });
 
 // server side verification protected routes
@@ -120,7 +120,7 @@ app.get('/klanten', auth, (req, res) => {
 app.put('/klanten/update', auth, (req, res) => {
     console.log("Update route accessed, payload:", req.body);
     
-    const { ID, Code, Bedrijf, Adres, Plaats, Telefoon, Email } = req.body;
+    const { ID, Code, Bedrijf, Adres, Postcode, Plaats, Telefoon, Email } = req.body;
 
     soap.createClient(url, options, function (err, client) {
         if (err) return res.status(500).send({ error: "SOAP Client Error" });
@@ -133,6 +133,7 @@ app.put('/klanten/update', auth, (req, res) => {
                 Code: req.body.Code,
                 Bedrijf: req.body.Bedrijf,
                 Adres: req.body.Adres,
+                Postcode: req.body.Postcode,
                 Plaats: req.body.Plaats,
                 Telefoon: req.body.Email,
                 Email: req.body.Email,
@@ -150,6 +151,42 @@ app.put('/klanten/update', auth, (req, res) => {
 
             console.log("Update Relation:", result);
             res.json({ message: "Relation updated succesfully", result });
+        });
+    });
+});
+
+// add relatie route
+app.post('/klanten/add', auth, (req, res) => {
+    const { Code, Bedrijf, Adres, Postcode, Plaats, Telefoon, Email } = req.body;
+
+    soap.createClient(url, options, function (err, client) {
+        if (err) return res.status(500).send({ error: "SOAP Client Error" });
+
+        const addParams = {
+            SessionID: sessionID,
+            SecurityCode2: requestArgs.SecurityCode2,
+            oRel: {
+                Code, // Unique Code
+                Bedrijf, // Name
+                Adres, // Address
+                Postcode,
+                Plaats, // City
+                Telefoon, // Phone
+                Email, // Email 
+                BP: 'P', // Assume 'P' for private relation
+            },
+        };
+
+        console.log("Adding relation with parameters:", addParams);
+
+        client.AddRelatie(addParams, (err, result) => {
+            if (err) {
+                console.error("API Error:", err);
+                return res.status(500).send({ error: "API Error", details: err });
+            }
+
+            console.log("Add Relation Response:", result);
+            res.json({ message: "Relation added successfully", result });
         });
     });
 });

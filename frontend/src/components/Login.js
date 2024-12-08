@@ -13,6 +13,8 @@ const Login = () => {
         try {
             const response = await axios.post('http://localhost:5000/login', {username, password});
             localStorage.setItem('token', response.data.token);
+            localStorage.setItem('firstName', response.data.firstName);
+
             alert('Login succesful!');
             navigate('/dashboard');
         } catch (err) {

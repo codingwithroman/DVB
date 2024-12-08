@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import './Klanten.css'
 import axios from 'axios';
 import useAuth from './useAuth';
+import Header from './Header';
+import AddRelation from './AddRelation';
 
 function Klanten() {
     useAuth(); // Ensure user is authenticated
@@ -9,6 +11,9 @@ function Klanten() {
     const [relations, setRelations] = useState([]);
     const [editingRelation, setEditingRelation] = useState(null);
     const [editedValues, setEditedValues] = useState({});
+    const [showAddRelation, setShowAddRelation] = useState(false);
+
+    const toggleAddRelation = () => setShowAddRelation(!showAddRelation);
 
     // Define fetchRelations globally within the component
     const fetchRelations = async () => {
@@ -65,6 +70,7 @@ function Klanten() {
                     ID: editedValues.ID,
                     Code: editedValues.Code,
                     Bedrijf: editedValues.Bedrijf,
+                    Postcode: editedValues.Postcode,
                     Adres: editedValues.Adres,
                     Plaats: editedValues.Plaats,
                     Telefoon: editedValues.Telefoon,
@@ -93,96 +99,124 @@ function Klanten() {
 
     
     return (
-        <div className="klanten-wrapper">
-            <h2>Klanten</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Address</th>
-                        <th>City</th>
-                        <th>Phone</th>
-                        <th>Email</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {relations.length > 0 ? (
-                        relations.map((relation) => (
-                            <tr key={relation.ID}>
-                                {editingRelation === relation.ID ? (
-                                    <>
-                                        <td>
-                                            <input
-                                                type="text"
-                                                value={editedValues.Bedrijf}
-                                                onChange={(e) =>
-                                                    setEditedValues({ ...editedValues, Bedrijf: e.target.value })
-                                                }
-                                            />
-                                        </td>
-                                        <td>
-                                            <input
-                                                type="text"
-                                                value={editedValues.Adres}
-                                                onChange={(e) =>
-                                                    setEditedValues({ ...editedValues, Adres: e.target.value })
-                                                }
-                                            />
-                                        </td>
-                                        <td>
-                                            <input
-                                                type="text"
-                                                value={editedValues.Plaats}
-                                                onChange={(e) =>
-                                                    setEditedValues({ ...editedValues, Plaats: e.target.value })
-                                                }
-                                            />
-                                        </td>
-                                        <td>
-                                            <input
-                                                type="text"
-                                                value={editedValues.Telefoon}
-                                                onChange={(e) =>
-                                                    setEditedValues({ ...editedValues, Telefoon: e.target.value })
-                                                }
-                                            />
-                                        </td>
-                                        <td>
-                                            <input
-                                                type="email"
-                                                value={editedValues.Email}
-                                                onChange={(e) =>
-                                                    setEditedValues({ ...editedValues, Email: e.target.value })
-                                                }
-                                            />
-                                        </td>
-                                        <td>
-                                            <button onClick={() => saveEdit(relation.ID)}>Save</button>
-                                            <button onClick={() => cancelEdit()}>Cancel</button>
-                                        </td>
-                                    </>
-                                ) : (
-                                    <>
-                                        <td data-label="Name">{relation.Bedrijf}</td>
-                                        <td data-label="Address">{relation.Adres}</td>
-                                        <td data-label="City">{relation.Plaats}</td>
-                                        <td data-label="Phone">{relation.Telefoon}</td>
-                                        <td data-label="Email">{relation.Email}</td>
-                                        <td data-label="Action">
-                                            <button onClick={() => handleEdit(relation)}>Edit</button>
-                                        </td>
-                                    </>
-                                )}
-                            </tr>
-                        ))
-                    ) : (
-                        <tr>
-                            <td colSpan="6">No relations found</td>
-                        </tr>
+        <div>
+            <Header />
+            <div className="klanten-wrapper">
+                <div class="klanten-wrapper-header">
+                    <h2>Klanten</h2>
+                    <button className='add-relation-button' onClick={toggleAddRelation}>Klant Toevoegen</button>
+                    {showAddRelation && (
+                        <>
+                            {/* Dark semi-transparent overlay */}
+                            <div className="overlay" onClick={toggleAddRelation}></div>
+
+                            {/* AddRelation component */}
+                            <AddRelation onClose={toggleAddRelation} fetchRelations={fetchRelations} />
+                        </>
                     )}
-                </tbody>
-            </table>
+                </div>
+                <table className='klanten-tabel'>
+                    <thead>
+                        <tr>
+                            <th>Naam</th>
+                            <th>Adres</th>
+                            <th>Postcode</th>
+                            <th>Stad</th>
+                            <th>Telefoon</th>
+                            <th>E-mail</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {relations.length > 0 ? (
+                            relations.map((relation) => (
+                                <tr key={relation.ID}>
+                                    {editingRelation === relation.ID ? (
+                                        <>
+                                            <td>
+                                                <input
+                                                    type="text"
+                                                    value={editedValues.Bedrijf}
+                                                    onChange={(e) =>
+                                                        setEditedValues({ ...editedValues, Bedrijf: e.target.value })
+                                                    }
+                                                />
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="text"
+                                                    value={editedValues.Adres}
+                                                    onChange={(e) =>
+                                                        setEditedValues({ ...editedValues, Adres: e.target.value })
+                                                    }
+                                                />
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="text"
+                                                    value={editedValues.Postcode}
+                                                    onChange={(e) =>
+                                                        setEditedValues({ ...editedValues, Postcode: e.target.value })
+                                                    }
+                                                />
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="text"
+                                                    value={editedValues.Plaats}
+                                                    onChange={(e) =>
+                                                        setEditedValues({ ...editedValues, Plaats: e.target.value })
+                                                    }
+                                                />
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="text"
+                                                    value={editedValues.Telefoon}
+                                                    onChange={(e) =>
+                                                        setEditedValues({ ...editedValues, Telefoon: e.target.value })
+                                                    }
+                                                />
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="email"
+                                                    value={editedValues.Email}
+                                                    onChange={(e) =>
+                                                        setEditedValues({ ...editedValues, Email: e.target.value })
+                                                    }
+                                                />
+                                            </td>
+                                            <td>
+                                                <div class="save-cancel-wrapper">
+                                                    <button className='save-button' onClick={() => saveEdit(relation.ID)}>Save</button>
+                                                    <button className='cancel-button' onClick={() => cancelEdit()}>Cancel</button>
+                                                </div>
+                                            </td>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <td data-label="Name">{relation.Bedrijf}</td>
+                                            <td data-label="Address">{relation.Adres}</td>
+                                            <td data-label="Postcode">{relation.Postcode}</td>
+                                            <td data-label="City">{relation.Plaats}</td>
+                                            <td data-label="Phone">{relation.Telefoon}</td>
+                                            <td data-label="Email">{relation.Email}</td>
+                                            <td data-label="Action">
+                                                <button className='edit-button' onClick={() => handleEdit(relation)}>Edit</button>
+                                            </td>
+                                        </>
+                                    )}
+                                </tr>
+                            ))
+                        ) : (
+                            <tr>
+                                <td colSpan="6">No relations found</td>
+                            </tr>
+                        )}
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 }

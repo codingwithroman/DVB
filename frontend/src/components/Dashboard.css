@@ -1,27 +1,10 @@
 .dashboard-wrapper {
     height: 100vh;
-    background-color: #181818;
+    background-color: #191919;
     color: white;
+    margin-top: 7rem;
 }
 
-.dashboard-wrapper nav ul {
-    list-style-type: none;
-    padding: 0;
-  }
-  
-  .dashboard-wrapper nav ul li {
-    display: inline;
-    margin-right: 1rem;
-  }
-  
-  .dashboard-wrapper nav ul li a {
-    text-decoration: none;
-    color: #007aff;
-    font-weight: 500;
-    transition: color 0.3s;
-  }
-  
-  .dashboard-wrapper nav ul li a:hover {
-    color: #005bb5;
-  }
-  
+.welcome {
+    color: rgb(226, 226, 226);
+}

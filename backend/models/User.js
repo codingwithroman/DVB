@@ -11,6 +11,11 @@ const UserSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    // first name added later
+    firstName: {
+        type: String,
+        required: true,
+    },
 });
 
 UserSchema.pre('save', async function (next) {

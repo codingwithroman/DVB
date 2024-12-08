@@ -34,20 +34,42 @@ body {
 }
 
 body {
-    background-color: rgb(10, 10, 10);
+        background-color: #181818;
 }
 
+/* specific styling */
 .klanten-wrapper {
-    min-height: 100vh;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    margin: 2rem auto;
-    padding: 2rem;
-    background-color: #1c1c1e;
+    margin: 2rem 3rem;
+    margin-top: 7rem;
+    padding: 1rem;
+    background-color: #202020;
     border-radius: 12px;
-    max-width: 80%;
+    /* max-width: 90%; */
     box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
-    color: #f5f5f7;
+    color: #dad9d9;
 }
+
+.klanten-wrapper-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.klanten-wrapper-header h2 {
+    margin-left: 1rem;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+}
+
+
 
 table {
     width: 100%;
@@ -96,16 +118,24 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
-td[colspan="5"] {
+td[colspan="6"] {
     text-align: center;
     font-style: italic;
     color: #8e8e93;
     padding: 2rem 0;
 }
 
+.klanten-tabel input {
+    border-radius: 5px;
+    border: 0;
+    background-color: rgb(102, 102, 102);
+    padding: 0.3rem 0.2rem 0.2rem 0.4rem;
+    color: #e6e6e6;
+}
+
 .edit-button {
-    background-color: #b40808; /* Modern blue */
-    color: #fff; /* White text */
+    background-color: #b40808; 
+    color: #fff; 
     border: none;
     padding: 0.5rem 1rem;
     font-size: 0.9rem;
@@ -124,9 +154,87 @@ td[colspan="5"] {
     background-color: #990707; 
 }
 
+.save-cancel-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.save-button, .cancel-button {
+    width: max(5rem);
+    padding: 0.5rem 1rem;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    margin-right: 0.5rem;
+}
+
+.save-button {
+    background-color: #4CAF50; /* Soft green */
+    color: #fff;
+    margin-bottom: 0.6rem;
+}
+
+.save-button:hover {
+    background-color: #45a049; /* Slightly darker green */
+    box-shadow: 0 4px 6px rgba(72, 201, 67, 0.2); /* Green glow */
+}
+
+.save-button:active {
+    background-color: #3e8e41; /* Darker green on click */
+    transform: translateY(1px);
+}
+
+.cancel-button {
+    background-color: #E0E0E0; /* Light gray */
+    color: #333; /* Dark gray text */
+}
+
+.cancel-button:hover {
+    background-color: #D6D6D6; /* Slightly darker gray */
+    box-shadow: 0 4px 6px rgba(160, 160, 160, 0.2); /* Subtle shadow */
+}
+
+.cancel-button:active {
+    background-color: #C9C9C9; /* Darker gray on click */
+    transform: translateY(1px);
+}
+
+.add-relation-button {
+    background-color: rgb(189, 189, 189);
+    margin-right: 2.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-relation-button:hover {
+    background-color: #999999;
+    transform: scale(1.05);
+}
+
+.add-relation-button:active {
+    transform: scale(0.95);
+    background-color: #808080;
+}
+
+/* Responsive design for phone screen sizes */
 @media (max-width: 768px) {
     .klanten-wrapper {
         padding: 1rem;
+        margin-top: 5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #181818;
+        box-shadow: none;
     }
 
     table {
@@ -138,19 +246,33 @@ td[colspan="5"] {
     }
 }
 
-
-/* Responsive design for phone screen sizes */
 @media (max-width: 600px) {
     .klanten-wrapper {
         padding: 1rem;
-        background-color: transparent;
+        width: 100%;
+        margin: 4rem 0;
+    }
+
+    .klanten-wrapper-header {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .klanten-wrapper-header h2 {
+        margin: 0;
+        font-size: 2rem;
+    }
+
+    .add-relation-button {
+        margin: 0.5rem 0;
     }
 
     table {
-        width: 100%;
+        width: 90%;
         border: 0; /* Remove table borders */
     }
 
+    
     thead {
         display: none; /* Hide table headers for better phone usability */
     }
@@ -184,5 +306,9 @@ td[colspan="5"] {
         text-transform: uppercase;
         font-size: 0.75rem;
         margin-right: 1rem;
+    }
+
+    .save-cancel-wrapper {
+        display: inline;
     }
 }
