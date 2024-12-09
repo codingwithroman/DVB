@@ -4,6 +4,7 @@ import useAuth from './useAuth';
 import axios from 'axios';
 import Header from './Header';
 import AddRelation from './AddRelation';
+import AddMove from './AddMove';
 
 
 const Verhuizingen = () => {
@@ -51,7 +52,10 @@ const Verhuizingen = () => {
     // Handle input change
     const handleInputChange = (e) => {
         const { name, value } = e.target;
-        setNewMove({ ...newMove, [name]: value });
+        setNewMove((prevState) => ({
+            ...prevState,
+            [name]: value, // Dynamically update the field
+        }));
     };
 
     // Add a new move
@@ -107,18 +111,24 @@ const Verhuizingen = () => {
     return (
         <div>
             <Header />
-            <div class="verhuizingen-wrapper">
-                <h2>Verhuizingen</h2>
-                <button onClick={() => setShowAddRelation(true)}>Add Move</button>
-                {showAddRelation && (
-                    <AddRelation
-                        relationData={relationData}
-                        onClose={() => setShowAddRelation(false)}
-                        handleInputChange={handleInputChange}
-                        handleAddMove={handleAddMove}
-                        newMove={newMove}
-                    />
-                )}
+            <div className="verhuizingen-wrapper">
+                <div class="verhuizingen-wrapper-header">
+                    <h2>Verhuizingen</h2>
+                    <button className="add-move-button" onClick={() => setShowAddRelation(true)}>Add Move</button>
+                    
+                    {/* Log the relationData being passed to AddMove */}
+                    {console.log('Relation Data Passed to AddMove:', relationData)}
+                    
+                    {showAddRelation && (
+                        <AddMove
+                            relationData={relationData}
+                            onClose={() => setShowAddRelation(false)}
+                            handleInputChange={handleInputChange}
+                            handleAddMove={handleAddMove}
+                            newMove={newMove}
+                        />
+                    )}
+                </div>
                 <table>
                     <thead>
                         <tr>
@@ -140,8 +150,10 @@ const Verhuizingen = () => {
                                     <td>{move.cubicMeters}</td>
                                     <td>{move.extraServices}</td>
                                     <td>
-                                        <button onClick={() => handleEditMove(move)}>Edit</button>
-                                        <button onClick={() => handleDeleteMove(move._id)}>Delete</button>
+                                        <div class="edit-delete-wrapper">
+                                            <button onClick={() => handleEditMove(move)}>Edit</button>
+                                            <button onClick={() => handleDeleteMove(move._id)}>Delete</button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))
