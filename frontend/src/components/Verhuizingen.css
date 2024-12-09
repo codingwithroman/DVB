@@ -1,6 +1,7 @@
 .verhuizingen-wrapper {
     background-color: #191919;
-    color: white;
+    color: rgb(224, 224, 224);
     height: 100vh;
+    margin-top: 6rem;
 }
 

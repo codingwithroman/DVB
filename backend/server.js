@@ -8,11 +8,16 @@ const auth = require('./middlewares/auth');
 const jwt = require('jsonwebtoken');
 const bodyParser = require('body-parser');
 const soap = require('strong-soap').soap;
+const moveRoutes = require('./routes/moveRoutes'); // Assuming you modularize these routes
+
+
+
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(bodyParser.json());
+app.use('/api', moveRoutes);
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('MongoDB connected'))
@@ -85,11 +90,15 @@ app.get('/dashboard', auth, (req, res) => {
     res.send('This is your dashboard. Only authenticated users can see this!');
 });
 
+// verhuizingen pagina routes
 app.get('/verhuizingen', auth, (req, res) => {
     console.log('Verhuizingen route accessed');
     res.send('This is the verhuizingen page. Only authenticated users can see this!');
 });
 
+
+
+// klanten pagina routes
 app.get('/klanten', auth, (req, res) => {
     console.log('Klanten route accessed');
 
