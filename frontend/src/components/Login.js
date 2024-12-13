@@ -15,7 +15,7 @@ const Login = () => {
             localStorage.setItem('token', response.data.token);
             localStorage.setItem('firstName', response.data.firstName);
 
-            alert('Login succesful!');
+            // alert('Login succesful!');
             navigate('/dashboard');
         } catch (err) {
             alert('Login failed');

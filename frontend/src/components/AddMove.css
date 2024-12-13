@@ -1,0 +1,402 @@
+
+/* dark overlay */
+.add-move-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal Content Styling */
+.modal-content {
+    background: #252525;
+    padding: 2rem;
+    border-radius: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columns */
+    grid-template-rows: auto auto auto auto auto auto; /* 6 rows */
+    gap: 1.5rem;
+    color: #cccccc;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.add-move-modal input {
+    padding: 0.8rem;
+    border: 1px solid #303030;
+    border-radius: 5px;
+    background-color: #242424;
+    color: #d4d4d4;
+    width: 100%;
+}
+
+input::placeholder {
+    color: rgb(150, 150, 150);
+    opacity: 1; /* Firefox */
+  }
+
+.add-move-header {
+    grid-area: 1 / 1 / 1 / span 2;
+    display: flex;
+    justify-content: center; /* Center items horizontally */
+    align-items: center; /* Vertically center items */
+    position: relative; /* Allow the absolute positioning of the button */
+}
+
+.add-move-header h3 {
+    text-align: center; /* Ensure title is centered */
+    flex-grow: 1; /* Allow title to take available space */
+    font-size: 1.6rem;
+}
+
+
+.add-move-header .close-button {
+    position: absolute; 
+    right: 0; /* Add some spacing from the edge */
+    top: 50%; /* Center vertically */
+    transform: translateY(-50%); /* Adjust for exact centering */
+    width: 2rem; /* Size of the button */
+    height: 2rem; /* Equal width and height for a square button */
+    background: transparent; /* No background */
+    border: none; /* Remove border */
+    cursor: pointer; /* Pointer cursor on hover */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-move-header .close-button::before,
+.add-move-header .close-button::after {
+    content: ''; /* Create the 'X' lines */
+    position: absolute;
+    width: 1.5rem; /* Adjust the size of the cross */
+    height: 0.2rem; /* Thickness of the lines */
+    background-color: #e0e0e0; /* Light color for contrast */
+    border-radius: 2px; /* Rounded edges for modern look */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transitions */
+}
+
+.add-move-header .close-button::before {
+    transform: rotate(45deg); /* First line of the 'X' */
+}
+
+.add-move-header .close-button::after {
+    transform: rotate(-45deg); /* Second line of the 'X' */
+}
+
+.add-move-header .close-button:hover::before,
+.add-move-header .close-button:hover::after {
+    background-color: #d489ff; /* Bright highlight on hover */
+}
+
+
+
+
+
+
+
+
+.relation-field {
+    grid-area: 2 / 1 / span 1 / span 1;
+    display: flex;
+
+    select {
+        width: 75%;
+    }
+    button {
+        width: 25%;
+        margin-left: 1rem;
+        border: 1px solid rgba(184, 101, 200, 0.7);
+        background-color: #242424;
+        /* background-color: rgba(184, 101, 200, 0.7); */
+        color: rgb(212, 212, 212);
+    }
+
+    button:hover {
+        background-color: #353535;
+    }
+}
+
+.date-field {
+    grid-area: 2 / 2 / span 1 / span 1;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4rem;
+    color: gray;
+
+    input {
+        color: rgb(179, 179, 179);
+    }
+
+    input[name='dateOfMove'],
+    select[name='time'],
+    select[name='duration'] {
+        width: 33%;
+    }
+    
+    :hover {
+        background-color: #353535;
+    }
+    
+}
+
+.starting-address {
+    grid-area: 3 / 1 / span 1 / span 1;
+}
+
+.starting-address [name="startingAddress.address"] {
+    grid-area: 1 / 1 / 1 / span 2;
+}
+
+.address-label {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr; /* 2 columns */
+    grid-template-rows: auto auto auto;
+    border-radius: 1rem;
+    border: 1px solid #5900ff59;
+    padding: 1rem;
+
+    legend {
+    position: relative; /* Make legend a positioning context */
+    padding-left: 1.5rem;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+    legend::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        width: 0.8rem; /* Diameter of the circle */
+        height: 0.8rem; /* Diameter of the circle */
+        border-radius: 50%; /* Make it a circle */
+        background-color: #b865c8; /* Muted base color */
+        background-image: linear-gradient(315deg, #b865c8 0%, #39b3d8 74%); /* Gradient for the dot */
+    }
+
+    
+}
+
+
+
+.destination-address {
+    grid-area: 3 / 2 / span 1 / span 1;
+}
+
+.destination-address [name="destinationAddress.address"] {
+    grid-area: 1 / 1 / 1 / span 2;
+}
+
+.cubic-meters {
+    grid-area: 4 / 1 / span 1 / span 1; /* Span 4th row, 1st column */
+}
+
+.visit {
+    grid-area: 4 / 2 / span 1 / span 1;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+
+    .field-name {
+        margin-left: 1rem;
+    }
+    
+    .visit-details {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .visit-details input:hover {
+        background-color: #353535;
+    }
+}
+
+.extra-services {
+    grid-area: 5 / 1 / span 1 / span 1; /* Span 5th row, 1st column */
+}
+
+.notes {
+    grid-area: 5 / 2 / span 1 / span 1; /* Span 4th to 5th row in 2nd column */
+}
+
+.notes textarea {
+    width: 100%;
+    /* height: 100%; */
+    background-color: #242424;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    padding: 0.6rem;
+    color: rgb(226, 226, 226);
+}
+
+#submit-move {
+    grid-area: 6 / 1 / span 1 / span 2;
+    justify-self: center;
+    align-self: center;
+
+    button {
+        width: 18rem;
+        border-radius: 10px;
+        background-color: #b765c8; /* Muted base color */
+        background-image: linear-gradient(315deg, rgba(184, 101, 200, 0.7) 0%, rgba(57, 179, 216, 0.7) 74%); /* Softer gradient */
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        color: white;
+    }
+}
+
+
+.add-move-modal button {
+    padding: 0.8rem 1.2rem;
+    /* border: none; */
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.add-move-modal [type="date"] {
+    color-scheme: dark;
+}
+
+.add-move-modal button:hover {
+    opacity: 0.9;
+}
+
+.add-move-modal .modal-content select {
+    /* width: 75%; */
+    padding: 10px; /* Add padding for better appearance */
+    border: 0 solid #747474;
+    border-radius: 0.6rem; /* Rounded corners */
+    background-color: #252525; /* Light background */
+    color: #c4c4c4; /* Dark text color */
+    font-size: 1rem; /* Adjust font size */
+    outline: none; /* Remove default outline */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transition */
+    box-shadow:
+    0 4px 9px rgba(0, 0, 0, 0.205),  /* Depth shadow around */
+    0 0 10px rgba(0, 0, 0, 0.144);;
+}
+
+.add-move-modal .modal-content select:focus {
+    border-color: #007bff; /* Highlight border on focus */
+    box-shadow: 0 0 5px #5900ff71; /* Subtle blue glow */
+}
+
+/* Toggle switch styling */
+.toggle-switch {
+    position: relative;
+    width: 50px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #868686;
+    border-radius: 24px;
+    transition: 0.4s;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: '';
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: rgb(231, 231, 231);
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+/* Hover effect */
+.toggle-switch:hover .toggle-slider {
+    box-shadow: 0 0 8px rgba(194, 194, 194, 0.527); /* Subtle glow effect */
+}
+
+.toggle-switch:hover .toggle-slider:before {
+    background-color: #f5f5f5; /* Brighten the toggle knob */
+}
+
+/* Checked state */
+input:checked + .toggle-slider {
+    background-color: #d489ff; /* Purple for "Ja" */
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(26px);
+}
+
+@media (max-width:481px) {
+    .add-move-modal {
+        overflow: auto;
+        position: fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+    }
+
+    .modal-content {
+        top: 6rem;
+        left: 0;
+        position: absolute;
+        margin-bottom: 7rem;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        gap: 1.5rem;
+        padding: 2rem 1rem;
+    }
+
+    .add-move-header {
+        
+        h3 {
+            text-align: left;
+            margin-left: 1rem;
+        }
+
+        button {
+            margin-right: 1rem;
+        }
+    }
+
+    .visit {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .date-field {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+
+        input, 
+        select {
+            width: 45%;
+        }
+    }
+}

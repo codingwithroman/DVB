@@ -1,31 +1,54 @@
+body {
+    font-family: 'Inter';
+}
+
 .verhuizingen-wrapper {
     background-color: #191919;
     color: rgb(224, 224, 224);
     height: 100vh;
     margin-top: 6rem;
+    margin: 6rem 1rem;
+    border-radius: 10px;
 }
 
 .verhuizingen-wrapper-header {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: center;
     gap: 2rem;
+    position: relative;
+
+    h2 {
+        margin-left: 2rem;
+
+    }
 }
 
 .edit-delete-wrapper {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     gap: 0.5rem;
-    width: 5rem;
+    font-size: 1.5rem;
+
+    .delete-button {
+        color: gray;
+    }
+
+    .edit-button {
+        background-color: transparent;
+        font-size: 1.5rem;
+        color: gray;
+    }
+
+    .edit-button:hover,
+    .delete-button:hover {
+        background-color: transparent;
+        color: #b8b8b8; /* Slightly brighter text on hover */
+        transform: scale(1.05); /* Slightly enlarge */
+    }
+
 }
-/* 
-.verhuizingen-wrapper {
-    margin: 2rem auto;
-    padding: 1rem;
-    max-width: 1200px;
-    background-color: #f4f4f8;
-    border-radius: 8px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); */
-/* } */
+
 
 table {
     width: 100%;
@@ -34,46 +57,134 @@ table {
 
 thead th {
     background-color: #0066cc;
-    color: white;
+    color: rgb(224, 224, 224);
     padding: 0.75rem;
 }
 
 tbody td {
     padding: 0.75rem;
-    border: 1px solid #ddd;
+    color: rgb(235, 235, 235);
+    /* border: 1px solid #d191919dd; */
 }
 
 button {
-    background-color: #007bff;
-    color: white;
+    background-color: transparent;
+    color: rgb(233, 233, 233);
     border: none;
     padding: 0.5rem 1rem;
     border-radius: 4px;
     cursor: pointer;
 }
 
-button:hover {
-    background-color: #0056b3;
+.add-move-button {
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 3rem;
+    border-radius: 10px;
+    background-color: #b765c8; /* Muted base color */
+    background-image: linear-gradient(315deg, rgba(184, 101, 200, 0.7) 0%, rgba(57, 179, 216, 0.7) 74%);
 }
 
-.add-move-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.add-move-button:hover {
+    background-color: #999999;
+    transform: scale(1.05);
+    color: white;
 }
 
-.modal-content {
-    background: rgb(19, 19, 19);
-    padding: 2rem;
+/* AddMove Styling */
+
+
+
+
+
+/* Grid layout */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 25rem));
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.card {
+    background-color: #252525;
+    color: #ccc;
     border-radius: 8px;
-    width: 500px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.collapsed {
+    max-height: 6rem;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    justify-content: center;
+}
+
+.card.expanded {
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    padding: 1rem;
+    border-bottom: 1px solid #444;
+}
+
+.card-first-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.card-header p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    gap: 0.8rem;
+
+    p {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .field-name {
+        color: gray;
+    }
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width:481px) {
+    .verhuizingen-wrapper-header {
+        padding: 1rem;
+
+        button {
+            margin: 0;
+        }
+        h2 {
+            margin: 0;
+        }
+    }
 }

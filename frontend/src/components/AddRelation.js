@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import './AddRelation.css';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faXmark } from '@fortawesome/free-solid-svg-icons';
 
 const AddRelation = ({ onClose, fetchRelations }) => {
     const [relation, setRelation] = useState({
@@ -39,18 +41,20 @@ const AddRelation = ({ onClose, fetchRelations }) => {
     return (
         <div className="add-relation-modal">
             <form className="add-relation-form" onSubmit={handleSubmit}>
-                <h2>Add New Relation</h2>
-                <input name="Code" placeholder="Code" onChange={handleChange} required />
-                <input name="Bedrijf" placeholder="Name" onChange={handleChange} required />
-                <input name="Adres" placeholder="Address" onChange={handleChange} />
-                <input name="Postcode" placeholder="Postcode" onChange={handleChange} />
-                <input name="Plaats" placeholder="City" onChange={handleChange} />
-                <input name="Telefoon" placeholder="Phone" onChange={handleChange} />
-                <input name="Email" placeholder="Email" type="email" onChange={handleChange} />
-                <div className="buttons">
-                    <button type="submit">Save</button>
-                    <button type="button" onClick={onClose}>Cancel</button>
+                <div class="add-relation-header">
+                    <h3>Nieuwe Klant</h3>
+                    <button type="button" onClick={onClose}><FontAwesomeIcon icon={faXmark} /></button>
                 </div>
+                <div class="add-relation-inputs">
+                    <input required name="Code" placeholder="Code*" onChange={handleChange} />
+                    <input required name="Bedrijf" placeholder="Naam*" onChange={handleChange} />
+                    <input required name="Adres" placeholder="Adres*" onChange={handleChange} />
+                    <input required name="Postcode" placeholder="Postcode*" onChange={handleChange} />
+                    <input required name="Plaats" placeholder="Plaats*" onChange={handleChange} />
+                    <input name="Telefoon" placeholder="Telefoon" onChange={handleChange} />
+                    <input name="Email" placeholder="Email" type="email" onChange={handleChange} />
+                </div>
+                <button type="submit">Save</button>
             </form>
         </div>
     );

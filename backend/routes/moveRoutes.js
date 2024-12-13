@@ -32,12 +32,22 @@ router.get('/verhuizingen', auth, async (req, res) => {
 router.put('/verhuizingen/:id', auth, async (req, res) => {
     try {
         const { id } = req.params;
-        const { relationName, startingAddress, destinationAddress, cubicMeters, extraServices } = req.body;
+        const { relationName, planningDetails, startingAddress, destinationAddress, cubicMeters, extraServices, notes } = req.body;
 
         const updatedMove = await Move.findByIdAndUpdate(
             id,
-            { relationName, startingAddress, destinationAddress, cubicMeters, extraServices },
-            { new: true } // Return the updated document
+            { 
+                $set: {
+                    relationName, 
+                    planningDetails,
+                    startingAddress, 
+                    destinationAddress, 
+                    cubicMeters, 
+                    extraServices,
+                    notes,
+                }
+            },
+            { new: true, runValidators: true } // Return the updated document
         );
 
         res.json(updatedMove);

@@ -3,9 +3,9 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: #1c1c1e;
+    background: #252525;
     padding: 2rem;
-    border-radius: 8px;
+    border-radius: 15px;
     box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
     color: #f5f5f7;
     max-width: 400px;
@@ -21,10 +21,38 @@
 
 .add-relation-form input {
     padding: 0.8rem;
-    border: 1px solid #3a3a3c;
+    border: 1px solid #303030;
     border-radius: 5px;
-    background-color: #2c2c2e;
+    background-color: #242424;
     color: #fff;
+}
+
+.add-relation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    button {
+        background-color: transparent;
+        font-size: 2rem;
+        margin: 0;
+        padding: 0;
+    }
+
+    button:hover {
+    color: #d489ff; /* Bright highlight on hover */
+    transform: scale(1.10);
+    }
+}
+
+.add-relation-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
 }
 
 .buttons {
@@ -32,24 +60,26 @@
     justify-content: space-between;
 }
 
-.add-relation-form button {
-    width: 6rem;
-    padding: 0.8rem 1.2rem;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
-}
 
 .add-relation-form button[type="submit"] {
     background-color: #4caf50;
     color: #fff;
+    width: 100%;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    padding: 0.8rem 1.2rem;
+    margin: 0 auto;
+    border-radius: 10px;
+    background-color: #b765c8; /* Muted base color */
+    background-image: linear-gradient(315deg, rgba(184, 101, 200, 0.7) 0%, rgba(57, 179, 216, 0.7) 74%);
 }
 
-.add-relation-form [type="button"] {
-    background-color: #e0e0e0;
-    color: #333;
+.add-relation-form button[type="submit"]:hover {
+    transform: scale(1.05);
+    color: white;
 }
 
 .add-relation-form button:hover {

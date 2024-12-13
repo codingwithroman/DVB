@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Header.css";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faTruckMoving, faUsers } from '@fortawesome/free-solid-svg-icons';
+
 
 const Header = () => {
     const navigate = useNavigate();
@@ -19,14 +22,26 @@ const Header = () => {
                     <img src="/NaamSolidWitFatOutline.png" alt="De Vervoerboer Logo" className="logo-image" />
                 </Link>
             </div>
+            
+            
             {/* Desktop Navigation */}
             <nav className="nav-links">
             <ul>
                 <li>
-                <Link to="/verhuizingen">Verhuizingen</Link>
+                <Link to="/verhuizingen">
+                <span class="fa-truck">
+                    <FontAwesomeIcon icon={faTruckMoving} />
+                </span>
+                Verhuizingen
+                </Link>
                 </li>
                 <li>
-                <Link to="/klanten">Klanten</Link>
+                <Link to="/klanten">
+                <span class="fa-users">
+                    <FontAwesomeIcon icon={faUsers} />
+                </span>  
+                Klanten
+                </Link>
                 </li>
                 {/* <li>
                 <Link to="/dashboard">Dashboard</Link>
@@ -36,6 +51,7 @@ const Header = () => {
                     Logout
                 </button>
                 </li>
+                    
             </ul>
             </nav>
 
@@ -54,11 +70,16 @@ const Header = () => {
             <ul>
                 <li>
                 <Link to="/verhuizingen" onClick={() => setMobileMenuOpen(false)}>
-                    Verhuizingen
+                <span class="fa-truck">
+                    <FontAwesomeIcon icon={faTruckMoving} />
+                </span> Verhuizingen
                 </Link>
                 </li>
                 <li>
                 <Link to="/klanten" onClick={() => setMobileMenuOpen(false)}>
+                <span class="fa-users">
+                    <FontAwesomeIcon icon={faUsers} />
+                </span>  
                     Klanten
                 </Link>
                 </li>
@@ -78,6 +99,7 @@ const Header = () => {
                     Logout
                 </button>
                 </li>
+                
             </ul>
             </nav>
         )}

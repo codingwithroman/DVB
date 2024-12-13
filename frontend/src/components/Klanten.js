@@ -4,6 +4,9 @@ import axios from 'axios';
 import useAuth from './useAuth';
 import Header from './Header';
 import AddRelation from './AddRelation';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faPenToSquare } from '@fortawesome/free-solid-svg-icons';
+
 
 function Klanten() {
     useAuth(); // Ensure user is authenticated
@@ -203,7 +206,9 @@ function Klanten() {
                                             <td data-label="Phone">{relation.Telefoon}</td>
                                             <td data-label="Email">{relation.Email}</td>
                                             <td data-label="Action">
-                                                <button className='edit-button' onClick={() => handleEdit(relation)}>Edit</button>
+                                                <button className='edit-button' onClick={() => handleEdit(relation)}>
+                                                    <FontAwesomeIcon icon={faPenToSquare} />
+                                                </button>
                                             </td>
                                         </>
                                     )}

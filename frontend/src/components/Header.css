@@ -81,11 +81,11 @@ body {
   }
   
   .nav-links li {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
   }
   
   .nav-links a {
-    color: #d4d4d4;
+    color: #a7a7a7;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease-in-out;
@@ -94,14 +94,15 @@ body {
   }
 
   
-  .nav-links a:hover {
+  .nav-links a:hover,
+  .logout-button:hover {
     background-color: #333333;
+    color: #e0e0e0;
   }
   
   .logout-button {
-    background-color: #b40808; /* Red for logout */
-    color: white;
-    border: none;
+    color: rgb(168, 168, 168);
+    border: 1px solid rgba(184, 101, 200, 0.7);
     border-radius: 8px;
     padding: 0.5rem 1rem;
     cursor: pointer;
@@ -109,13 +110,22 @@ body {
     transition: all 0.3s ease-in-out;
   }
   
-  .logout-button:hover {
-    background-color: #940606; /* Darker red on hover */
-  }
-  
   .logout-button:active {
     transform: translateY(1px);
   }
+
+  .fa-truck,
+.fa-users {
+    margin-right: 0.6rem; /* Adjust as needed for spacing */
+    display: inline-flex; /* Ensures proper alignment */
+    align-items: center; /* Vertically aligns icon with text */
+}
+
+.nav-links li a {
+  display: flex; /* Aligns icon and text horizontally */
+  align-items: center; /* Vertically centers icon and text */
+  text-decoration: none; /* Removes underline */
+}
   
   /* Mobile Menu Icon */
   .mobile-menu-icon {

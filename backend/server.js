@@ -90,7 +90,7 @@ app.get('/dashboard', auth, (req, res) => {
     res.send('This is your dashboard. Only authenticated users can see this!');
 });
 
-// verhuizingen pagina routes
+// verhuizingen page protected route
 app.get('/verhuizingen', auth, (req, res) => {
     console.log('Verhuizingen route accessed');
     res.send('This is the verhuizingen page. Only authenticated users can see this!');

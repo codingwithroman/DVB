@@ -1,11 +1,29 @@
 const mongoose = require('mongoose');
 
+const addressSchema = new mongoose.Schema({
+  address: { type: String, default: '' },
+  postcode: { type: String, default: '' },
+  city: { type: String, default: '' },
+  floor: { type: Number, default: 0 }, // Default to ground floor if not provided
+  stairsOrElevator: { type: String, enum: ['Trap', 'Lift', 'N.v.t.', ''], default: '' },
+});
+
+const planningSchema = new mongoose.Schema({
+  moveDate: { type: Date, default: null }, 
+  moveTime: { type: String, default: ''}, 
+  moveDuration: { type: String, default: ''},
+  visitDate: { type: Date, default: null },
+  visitTime: { type: String, default: '' },
+})
+
 const moveSchema = new mongoose.Schema({
-  relationName: { type: String, required: true },
-  startingAddress: { type: String },
-  destinationAddress: { type: String, required: true },
-  cubicMeters: { type: Number },
-  extraServices: { type: String },
+  relationName: { type: String, default: '' },
+  planningDetails: { type: planningSchema, default: {} },
+  startingAddress: { type: addressSchema, default: {} },
+  destinationAddress: { type: addressSchema, default: {} },
+  cubicMeters: { type: Number, default: 0 },
+  extraServices: { type: String, default: '' },
+  notes: { type: String, default: '' },
 });
 
 const Move = mongoose.model('Move', moveSchema);

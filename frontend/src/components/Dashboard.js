@@ -40,7 +40,7 @@ const Dashboard = () => {
     <div>
         <Header />
         <div className='dashboard-wrapper'>
-            {firstName ? <h2 className='welcome'>Hey daar, {firstName}!</h2> : <h2>Hey daar!</h2> }
+            <div class="dashboard-content">{firstName ? <h2 className='welcome'>Hey daar, {firstName}!</h2> : <h2>Hey daar!</h2> }</div>
         </div>
     </div>
     );
