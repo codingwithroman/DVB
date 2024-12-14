@@ -10,6 +10,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    z-index: 1000;
 }
 
 /* Modal Content Styling */
@@ -23,6 +24,7 @@
     gap: 1.5rem;
     color: #cccccc;
     box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
 }
 
 .add-move-modal input {

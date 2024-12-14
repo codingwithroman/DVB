@@ -3,8 +3,9 @@ import React, { useState } from 'react';
 import './AddMove.css';
 import AddRelation from './AddRelation';
 
-const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetchRelations, newMove }) => {
+const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetchRelations, newMove, isEditing }) => {
     const [showAddRelation, setShowAddRelation] = useState(false);
+    console.log("Is Editing Mode: ", isEditing);
     
     const handleRelationChange = (e) => {
         const selectedRelationId = e.target.value; // Get the selected relation's ID
@@ -30,12 +31,14 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
         <div className="add-move-modal">
             <div className="modal-content">
                 <div class="add-move-header">
-                    <h3>Nieuwe Verhuizing</h3>
+                    <h3>{isEditing ? "Verhuizing Aanpassen" : "Verhuizing Toevoegen"}</h3>
                     <button className="close-button" onClick={onClose}></button>
                 </div>
 
                 <div class="relation-field">
-                        <select onChange={handleRelationChange}>
+                        <select onChange={handleRelationChange}
+                            value={relationData.find(rel => rel.Bedrijf === newMove.relationName)?.ID || ''}
+                        >
                             <option value="">Select Relation</option>
                             {relationData.map(rel => (
                                 <option key={rel.ID} value={rel.ID}>
@@ -57,7 +60,7 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
                     <input
                             type="date"
                             name="planningDetails.moveDate"
-                            value={newMove.planningDetails?.moveDate || ''}
+                            value={newMove.planningDetails?.moveDate.split('T')[0] || ''}
                             onChange={handleInputChange}
                         />
                     <select id="time-dropdown" name="planningDetails.moveTime" value={newMove.planningDetails?.moveTime || ''} onChange={handleInputChange}>
@@ -274,19 +277,20 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
                     <label className="field-name">Huis Bezichtiging?</label>
                     <div className="toggle-switch">
                         <input
-                            type="checkbox"
-                            id="houseVisitToggle"
-                            name="houseVisit"
-                            checked={newMove.planningDetails?.houseVisit === 'Ja'}
-                            onChange={(e) =>
-                                handleInputChange({
-                                    target: {
-                                        name: 'planningDetails.houseVisit',
-                                        value: e.target.checked ? 'Ja' : 'Nee',
-                                    },
-                                })
-                            }
+                        type="checkbox"
+                        id="houseVisitToggle"
+                        name="houseVisit"
+                        checked={newMove.planningDetails?.houseVisit === 'Ja'}
+                        onChange={(e) =>
+                            handleInputChange({
+                            target: {
+                                name: 'planningDetails.houseVisit', // Path to the nested field
+                                value: e.target.checked ? 'Ja' : 'Nee', // Set value to 'Ja' or 'Nee'
+                            },
+                            })
+                        }
                         />
+
                         <label htmlFor="houseVisitToggle" className="toggle-slider"></label>
                     </div>
                     {newMove.planningDetails?.houseVisit === 'Ja' && (
@@ -294,7 +298,7 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
                             <input
                                 type="date"
                                 name="planningDetails.visitDate"
-                                value={newMove.planningDetails?.visitDate || ''}
+                                value={newMove.planningDetails?.visitDate.split('T')[0] || ''}
                                 onChange={handleInputChange}
                             />
                             <select

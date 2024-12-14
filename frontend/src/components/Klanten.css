@@ -136,23 +136,26 @@ td[colspan="6"] {
     color: #e6e6e6;
 }
 
-.edit-button {
-    background-color: transparent;
-    font-size: 1.2rem;
-    color: gray;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+.klanten-tabel{
+    .edit-button {
+        background-color: transparent;
+        font-size: 1.2rem;
+        color: gray;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    
+    .edit-button:hover {
+        background-color: transparent;
+        color: #b8b8b8; /* Slightly brighter text on hover */
+        transform: scale(1.05);
+    }
+    
+    .edit-button:active {
+        transform: scale(0.95); /* Slightly smaller on click */
+    }
 }
 
-.edit-button:hover {
-    background-color: transparent;
-    color: #b8b8b8; /* Slightly brighter text on hover */
-    transform: scale(1.05);
-}
-
-.edit-button:active {
-    transform: scale(0.95); /* Slightly smaller on click */
-}
 
 .save-cancel-wrapper {
     display: flex;

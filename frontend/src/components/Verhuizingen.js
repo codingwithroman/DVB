@@ -18,7 +18,7 @@ const Verhuizingen = () => {
     const [expandedCards, setExpandedCards] = useState({});
     const [newMove, setNewMove] = useState({
         relationName: '',
-        planningDetails: { moveDate: '', moveTime: '', moveDuration: '', visitDate: '', visitTime: '' },
+        planningDetails: { moveDate: '', moveTime: '', moveDuration: '', houseVisit: '', visitDate: '', visitTime: '' },
         startingAddress: { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
         destinationAddress: { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
         cubicMeters: '',
@@ -75,18 +75,27 @@ const Verhuizingen = () => {
         const token = localStorage.getItem('token');
         try {
             // Ensure startingAddress and destinationAddress are valid objects
-            const sanitizedMove = {
-                ...newMove,
-                planningDetails: newMove.planningDetails || { moveDate: '', moveTime: '', moveDuration: '', visitDate: '', visitTime: '' },
-                startingAddress: newMove.startingAddress || { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
-                destinationAddress: newMove.destinationAddress || { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
-            };
-    
-            await axios.post('http://localhost:5000/api/verhuizingen', sanitizedMove, {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            });
+            if (isEditing) {
+                await axios.put(`http://localhost:5000/api/verhuizingen/${newMove._id}`, newMove, {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+            } else {
+                const sanitizedMove = {
+                    ...newMove,
+                    planningDetails: newMove.planningDetails || { moveDate: '', moveTime: '', moveDuration: '', houseVisit: '', visitDate: '', visitTime: '' },
+                    startingAddress: newMove.startingAddress || { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
+                    destinationAddress: newMove.destinationAddress || { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
+                };
+        
+                await axios.post('http://localhost:5000/api/verhuizingen', sanitizedMove, {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+            }
+            
     
             // Reset modal state
             setShowAddRelation(false);
@@ -94,7 +103,7 @@ const Verhuizingen = () => {
             // Reset newMove to default
             setNewMove({
                 relationName: '',
-                planningDetails: { moveDate: '', moveTime: '', moveDuration: '', visitDate: '', visitTime: '' },
+                planningDetails: { moveDate: '', moveTime: '', moveDuration: '', houseVisit: '', visitDate: '', visitTime: '' },
                 startingAddress: { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
                 destinationAddress: { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
                 cubicMeters: '',
@@ -122,6 +131,8 @@ const Verhuizingen = () => {
         setNewMove(move); // Pre-fill the form with the selected move's data
         setIsEditing(true); // Set edit mode
         setShowAddRelation(true); // Open the AddRelation modal
+        console.log("Edit Move triggered: ", move); // Debugging log
+        console.log("Editing state: ", isEditing);
     };
 
     // Delete a move
@@ -157,11 +168,15 @@ const Verhuizingen = () => {
                     {showAddRelation && (
                         <AddMove
                             relationData={relationData}
-                            onClose={() => setShowAddRelation(false)}
+                            onClose={() => {
+                                setShowAddRelation(false);
+                                setIsEditing(false);
+                        }}
                             handleInputChange={handleInputChange}
                             handleAddMove={handleAddMove}
                             newMove={newMove}
                             fetchRelations={fetchRelations}
+                            isEditing={isEditing}
                         />
                     )}
                 </div>
@@ -187,51 +202,56 @@ const Verhuizingen = () => {
                             </div>
                             {expandedCards[move._id] && (
                                 <div className="card-body">
-                                    <p>
-                                        <span className="field-name">Start:</span>{' '}
-                                        {move.startingAddress?.address && move.startingAddress?.city ? (
-                                            <a
+                                    <div class="move-info">
+                                        <p>
+                                            <span className="field-name">Start:</span>{' '}
+                                            {move.startingAddress?.address && move.startingAddress?.city ? (
+                                                <a
+                                                    href={`https://www.google.nl/maps/place/${encodeURIComponent(
+                                                        move.startingAddress.address
+                                                    )}+${encodeURIComponent(move.startingAddress.city)}`}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    {move.startingAddress.address}, {move.startingAddress.city}
+                                                </a>
+                                            ) : (
+                                                ''
+                                            )}
+                                        </p>
+                                        <p>
+                                            <span className="field-name">Bestemming:</span>{' '}
+                                            {move.destinationAddress?.address && move.destinationAddress?.city ? (
+                                                <a
                                                 href={`https://www.google.nl/maps/place/${encodeURIComponent(
-                                                    move.startingAddress.address
-                                                )}+${encodeURIComponent(move.startingAddress.city)}`}
+                                                    move.destinationAddress.address
+                                                )}+${encodeURIComponent(move.destinationAddress.city)}`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                            >
-                                                {move.startingAddress.address}, {move.startingAddress.city}
-                                            </a>
-                                        ) : (
-                                            ''
-                                        )}
-                                    </p>
-                                    <p>
-                                        <span className="field-name">Bestemming:</span>{' '}
-                                        {move.destinationAddress?.address && move.destinationAddress?.city ? (
-                                            <a
-                                            href={`https://www.google.nl/maps/place/${encodeURIComponent(
-                                                move.destinationAddress.address
-                                            )}+${encodeURIComponent(move.destinationAddress.city)}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            >
-                                                {move.destinationAddress.address}, {move.destinationAddress.city}
-                                            </a>
-                                        ) : (
-                                            ''
-                                        )}
-                                    </p>
-
-                                    <p><span class="field-name">Geschatte Duratie:</span> {move.planningDetails?.moveDuration ? (move.planningDetails?.moveDuration + ' uur') : ('')}</p>
-                                    <p><span class="field-name">Volume Objecten:</span> {move.cubicMeters ? (move.cubicMeters + ' m³') : ('')} </p>
-                                    <p><span class="field-name">Extra Services:</span> {move.extraServices ? (move.extraServices) : ('')}</p>
-                                    <p><span class="field-name">Notities:</span> {move.notes || ''}</p>
-                                    <p><span class="field-name">Bezichtiging :</span> {move.planningDetails?.visitDate && move.planningDetails?.visitTime ? (move.planningDetails?.visitDate.split('T')[0] + ' om ' + move.planningDetails?.visitTime) : ('')}</p>
+                                                >
+                                                    {move.destinationAddress.address}, {move.destinationAddress.city}
+                                                </a>
+                                            ) : (
+                                                ''
+                                            )}
+                                        </p>
+                                        <p><span class="field-name">Geschatte Duratie:</span> {move.planningDetails?.moveDuration ? (move.planningDetails?.moveDuration + ' uur') : ('')}</p>
+                                        <p><span class="field-name">Volume Objecten:</span> {move.cubicMeters ? (move.cubicMeters + ' m³') : ('')} </p>
+                                        <p><span class="field-name">Extra Services:</span> {move.extraServices ? (move.extraServices) : ('')}</p>
+                                        <p><span class="field-name">Notities:</span> {move.notes || ''}</p>
+                                        <p><span class="field-name">Bezichtiging:</span> {move.planningDetails?.visitDate && move.planningDetails?.visitTime ? (move.planningDetails?.visitDate.split('T')[0] + ' om ' + move.planningDetails?.visitTime) : ('')}</p>
+                                    </div>
                                     <div class="edit-delete-wrapper">
-                                        <button className='edit-button' onClick={() => handleEditMove(move)}>
-                                            <FontAwesomeIcon icon={faPenToSquare} />
-                                        </button>
-                                        <button className='delete-button' onClick={() => handleDeleteMove(move._id)}>
-                                            <FontAwesomeIcon icon={faTrash} />
-                                        </button>
+                                        <div class="edit-wrapper">
+                                            <button className='edit-button' onClick={() => handleEditMove(move)}>
+                                                <FontAwesomeIcon icon={faPenToSquare} />
+                                            </button>
+                                        </div>
+                                        <div class="delete-wrapper">
+                                            <button className='delete-button' onClick={() => handleDeleteMove(move._id)}>
+                                                <FontAwesomeIcon icon={faTrash} />
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             )}

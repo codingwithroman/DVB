@@ -4,7 +4,7 @@ const addressSchema = new mongoose.Schema({
   address: { type: String, default: '' },
   postcode: { type: String, default: '' },
   city: { type: String, default: '' },
-  floor: { type: Number, default: 0 }, // Default to ground floor if not provided
+  floor: { type: String, default: '' }, // Default to ground floor if not provided
   stairsOrElevator: { type: String, enum: ['Trap', 'Lift', 'N.v.t.', ''], default: '' },
 });
 
@@ -12,6 +12,7 @@ const planningSchema = new mongoose.Schema({
   moveDate: { type: Date, default: null }, 
   moveTime: { type: String, default: ''}, 
   moveDuration: { type: String, default: ''},
+  houseVisit: { type: String, enum: ['Ja', 'Nee', ''], default: 'Nee'},
   visitDate: { type: Date, default: null },
   visitTime: { type: String, default: '' },
 })
