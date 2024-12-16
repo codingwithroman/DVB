@@ -202,6 +202,26 @@ input::placeholder {
     grid-area: 4 / 1 / span 1 / span 1; /* Span 4th row, 1st column */
 }
 
+.cubic-meters .input-container {
+    position: relative; /* Create a positioning context for the input and unit */
+    display: flex;
+    align-items: center;
+}
+
+.cubic-meters input {
+    flex: 1; /* Take up remaining space */
+    padding-right: 3rem; /* Add space for the unit */
+    box-sizing: border-box; /* Include padding in width calculation */
+}
+
+.cubic-meters .unit {
+    position: absolute; /* Place the unit relative to the input-container */
+    right: 1rem; /* Distance from the right edge of the input field */
+    font-size: 0.9rem; /* Adjust font size */
+    color: #c4c4c4; /* Match the text color of the input */
+}
+
+
 .visit {
     grid-area: 4 / 2 / span 1 / span 1;
     display: flex;

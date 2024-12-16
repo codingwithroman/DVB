@@ -160,7 +160,7 @@ const Verhuizingen = () => {
             <div className="verhuizingen-wrapper">
                 <div class="verhuizingen-wrapper-header">
                     <h2>Verhuizingen</h2>
-                    <button className="add-move-button" onClick={() => setShowAddRelation(true)}>Add Move</button>
+                    <button className="add-move-button" onClick={() => setShowAddRelation(true)}>Verhuizing Toevoegen</button>
                     
                     {/* Log the relationData being passed to AddMove */}
                     {console.log('Relation Data Passed to AddMove:', relationData)}
@@ -220,6 +220,13 @@ const Verhuizingen = () => {
                                             )}
                                         </p>
                                         <p>
+                                            <span className="field-name">Verdieping:</span> 
+                                            {move.startingAddress?.floor ? move.startingAddress.floor : ''}
+                                            {(move.startingAddress?.stairsOrElevator === 'Trap' || move.startingAddress?.stairsOrElevator === 'Lift') ? 
+                                                (', ' + move.startingAddress.stairsOrElevator) : 
+                                                ''}
+                                        </p>
+                                        <p>
                                             <span className="field-name">Bestemming:</span>{' '}
                                             {move.destinationAddress?.address && move.destinationAddress?.city ? (
                                                 <a
@@ -234,6 +241,13 @@ const Verhuizingen = () => {
                                             ) : (
                                                 ''
                                             )}
+                                        </p>
+                                        <p className='last-address-field'>
+                                            <span className="field-name">Verdieping:</span> 
+                                            {move.destinationAddress?.floor ? move.destinationAddress.floor : ''}
+                                            {(move.destinationAddress?.stairsOrElevator === 'Trap' || move.destinationAddress?.stairsOrElevator === 'Lift') ? 
+                                                (', ' + move.destinationAddress.stairsOrElevator) : 
+                                                ''}
                                         </p>
                                         <p><span class="field-name">Geschatte Duratie:</span> {move.planningDetails?.moveDuration ? (move.planningDetails?.moveDuration + ' uur') : ('')}</p>
                                         <p><span class="field-name">Volume Objecten:</span> {move.cubicMeters ? (move.cubicMeters + ' m³') : ('')} </p>

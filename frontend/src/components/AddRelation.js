@@ -24,13 +24,13 @@ const AddRelation = ({ onClose, fetchRelations }) => {
         e.preventDefault();
         try {
             const token = localStorage.getItem('token');
-            await axios.post('http://localhost:5000/klanten/add', relation, {
+            const response = await axios.post('http://localhost:5000/klanten/add', relation, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
             });
-            alert('Relation added successfully!');
-            onClose();
+            console.log('Relation added successfully:', response.data);
+            onClose(response.data.relation);
             fetchRelations(); // Refresh relations list
         } catch (error) {
             console.error('Error adding relation:', error);

@@ -1,11 +1,23 @@
 import React, { useState } from 'react';
-// import './Verhuizingen.css';
 import './AddMove.css';
 import AddRelation from './AddRelation';
 
 const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetchRelations, newMove, isEditing }) => {
     const [showAddRelation, setShowAddRelation] = useState(false);
     console.log("Is Editing Mode: ", isEditing);
+
+    const handleRelationModalClose = (newRelation) => {
+        if (newRelation) {
+            // Update the dropdown with the newly added relation() => setShowAddRelation(false)
+            console.log('Newly added relation:', newRelation);
+            handleInputChange({ target: { name: 'relationName', value: newRelation.Bedrijf } });
+            // handleInputChange({ target: { name: 'destinationAddress.address', value: newRelation.Adres } });
+            // handleInputChange({ target: { name: 'destinationAddress.postcode', value: newRelation.Postcode } });
+            // handleInputChange({ target: { name: 'destinationAddress.city', value: newRelation.Plaats } });
+        }
+        fetchRelations(); // Refresh the dropdown list
+        setShowAddRelation(false); // Close the modal
+    };
     
     const handleRelationChange = (e) => {
         const selectedRelationId = e.target.value; // Get the selected relation's ID
@@ -51,7 +63,7 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
 
                 {showAddRelation && (
                     <AddRelation
-                        onClose={() => setShowAddRelation(false)}
+                        onClose={handleRelationModalClose}
                         fetchRelations={fetchRelations}
                     />
                 )}
@@ -266,7 +278,16 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
 
 
                 <div class="cubic-meters">
-                        <input type="number" name="cubicMeters" placeholder="Volume Objecten (m³)" value={newMove.cubicMeters || ''} onChange={handleInputChange} />
+                    <div class="input-container">
+                        <input 
+                            type="number" 
+                            name="cubicMeters" 
+                            placeholder="Volume Objecten" 
+                            value={newMove.cubicMeters || ''} 
+                            onChange={handleInputChange} 
+                        />
+                        <span class="unit">m³</span>
+                    </div>
                 </div>
 
                 <div class="extra-services">
