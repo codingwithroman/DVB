@@ -33,7 +33,14 @@ const Verhuizingen = () => {
                 Authorization: `Bearer ${localStorage.getItem('token')}`,
             },
         });
-        setRelationData(response.data);
+
+        // console.log('Raw relation data from API:', response.data);
+
+        const sortedRelations = response.data.sort((a, b) => new Date(b.AddDatum) - new Date(a.AddDatum));
+
+        // console.log('Sorted relation data:', sortedRelations);
+
+        setRelationData(sortedRelations);
     };
 
     // Fetch moves and relations
@@ -153,6 +160,8 @@ const Verhuizingen = () => {
     const toggleCard = (id) => {
         setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
     }
+
+
 
     return (
         <div>

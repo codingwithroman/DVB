@@ -49,7 +49,7 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
 
                 <div class="relation-field">
                         <select onChange={handleRelationChange}
-                            value={relationData.find(rel => rel.Bedrijf === newMove.relationName)?.ID || ''}
+                            value={relationData.find((rel) => rel.Bedrijf === newMove.relationName)?.ID || ''}
                         >
                             <option value="">Select Relation</option>
                             {relationData.map(rel => (
@@ -174,7 +174,7 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
                     <input
                         type="text"
                         name="startingAddress.address"
-                        placeholder="Street + House Number"
+                        placeholder="Straat + Huisnummer"
                         value={newMove.startingAddress?.address || ''}
                         onChange={handleInputChange}
                     />
@@ -188,7 +188,7 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
                     <input
                         type="text"
                         name="startingAddress.city"
-                        placeholder="City"
+                        placeholder="Plaats"
                         value={newMove.startingAddress?.city || ''}
                         onChange={handleInputChange}
                     />
@@ -228,7 +228,7 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
                     <input
                         type="text"
                         name="destinationAddress.address"
-                        placeholder="Street + House Number"
+                        placeholder="Straat + Huisnummer"
                         value={newMove.destinationAddress?.address || ''}
                         onChange={handleInputChange}
                     />
@@ -242,7 +242,7 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
                     <input
                         type="text"
                         name="destinationAddress.city"
-                        placeholder="City"
+                        placeholder="Plaats"
                         value={newMove.destinationAddress?.city || ''}
                         onChange={handleInputChange}
                     />

@@ -216,7 +216,7 @@ function Klanten() {
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="6">No relations found</td>
+                                <td colSpan="7">No relations found</td>
                             </tr>
                         )}
                     </tbody>

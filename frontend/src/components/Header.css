@@ -149,7 +149,7 @@ body {
   }
   
   .mobile-nav li {
-    margin-bottom: 1rem;
+    margin: 1.5rem 0;
   }
   
   .mobile-nav a {
