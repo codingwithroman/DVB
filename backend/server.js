@@ -8,8 +8,8 @@ const auth = require('./middlewares/auth');
 const jwt = require('jsonwebtoken');
 const bodyParser = require('body-parser');
 const soap = require('strong-soap').soap;
-const moveRoutes = require('./routes/moveRoutes'); // Assuming you modularize these routes
-
+const moveRoutes = require('./routes/moveRoutes');
+const {router: googleRoutes} = require('./routes/googleRoutes');
 
 
 
@@ -18,6 +18,7 @@ app.use(cors());
 app.use(express.json());
 app.use(bodyParser.json());
 app.use('/api', moveRoutes);
+app.use('/google', googleRoutes);
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('MongoDB connected'))

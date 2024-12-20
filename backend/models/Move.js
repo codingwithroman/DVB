@@ -12,9 +12,11 @@ const planningSchema = new mongoose.Schema({
   moveDate: { type: Date, default: null }, 
   moveTime: { type: String, default: ''}, 
   moveDuration: { type: String, default: ''},
+  moveEventId: { type: String, default: '' },
   houseVisit: { type: String, enum: ['Ja', 'Nee', ''], default: 'Nee'},
   visitDate: { type: Date, default: null },
   visitTime: { type: String, default: '' },
+  visitEventId: { type: String, default: '' },
 })
 
 const moveSchema = new mongoose.Schema({
