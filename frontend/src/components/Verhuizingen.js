@@ -18,7 +18,7 @@ const Verhuizingen = () => {
     const [expandedCards, setExpandedCards] = useState({});
     const [newMove, setNewMove] = useState({
         relationName: '',
-        planningDetails: { moveDate: '', moveTime: '', moveDuration: '', houseVisit: '', visitDate: '', visitTime: '' },
+        planningDetails: { moveDate: null, moveTime: '', moveDuration: '', houseVisit: '', visitDate: null, visitTime: '' },
         startingAddress: { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
         destinationAddress: { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
         cubicMeters: '',
@@ -67,6 +67,7 @@ const Verhuizingen = () => {
     // Handle input change
     const handleInputChange = (e) => {
         const { name, value } = e.target;
+    
         const [field, subfield] = name.split('.'); // Handle nested fields (like startingAddress.address)
 
         setNewMove((prevState) => ({
@@ -78,7 +79,22 @@ const Verhuizingen = () => {
     };
 
     // Add a new move
-    const handleAddMove = async () => {
+    const handleAddMove = async (e) => {
+        e.preventDefault();
+        if (!newMove.relationName) {
+            alert("Please select a valid relation.")
+            return;
+        }
+        const { moveDate, moveTime, moveDuration } = newMove.planningDetails;
+        if ((moveDate || moveTime || moveDuration) && !(moveDate && moveTime && moveDuration)) {
+            alert("If one of moveDate, moveTime, or moveDuration is entered, all must be entered.");
+            return;
+        }
+        if (newMove.planningDetails.houseVisit === 'Ja' && (!newMove.planningDetails.visitDate || !newMove.planningDetails.visitTime)) {
+            alert("Please select a valid visit date and time.")
+            return;
+        }
+
         const token = localStorage.getItem('token');
         try {
             // Ensure startingAddress and destinationAddress are valid objects
@@ -110,7 +126,7 @@ const Verhuizingen = () => {
             // Reset newMove to default
             setNewMove({
                 relationName: '',
-                planningDetails: { moveDate: '', moveTime: '', moveDuration: '', houseVisit: '', visitDate: '', visitTime: '' },
+                planningDetails: { moveDate: null, moveTime: '', moveDuration: '', houseVisit: '', visitDate: null, visitTime: '' },
                 startingAddress: { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
                 destinationAddress: { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
                 cubicMeters: '',

@@ -49,9 +49,10 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
 
                 <div class="relation-field">
                         <select onChange={handleRelationChange}
-                            value={relationData.find((rel) => rel.Bedrijf === newMove.relationName)?.ID || ''}
+                            value={relationData.find((rel) => rel.Bedrijf === newMove.relationName)?.ID || 'invalid'}
+                            required
                         >
-                            <option value="">Select Relation</option>
+                            <option value="invalid" disabled>Select Relation</option>
                             {relationData.map(rel => (
                                 <option key={rel.ID} value={rel.ID}>
                                     {rel.Bedrijf}
@@ -72,7 +73,7 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
                     <input
                             type="date"
                             name="planningDetails.moveDate"
-                            value={newMove.planningDetails?.moveDate.split('T')[0] || ''}
+                            value={newMove.planningDetails?.moveDate ? newMove.planningDetails?.moveDate.split('T')[0] : ''}
                             onChange={handleInputChange}
                         />
                     <select id="time-dropdown" name="planningDetails.moveTime" value={newMove.planningDetails?.moveTime || ''} onChange={handleInputChange}>
@@ -302,14 +303,18 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
                         id="houseVisitToggle"
                         name="houseVisit"
                         checked={newMove.planningDetails?.houseVisit === 'Ja'}
-                        onChange={(e) =>
-                            handleInputChange({
-                            target: {
-                                name: 'planningDetails.houseVisit', // Path to the nested field
-                                value: e.target.checked ? 'Ja' : 'Nee', // Set value to 'Ja' or 'Nee'
-                            },
-                            })
-                        }
+                        onChange={(e) => {
+                            try {    
+                                handleInputChange({
+                                    target: {
+                                        name: 'planningDetails.houseVisit', // Path to the nested field
+                                        value: e.target.checked ? 'Ja' : 'Nee', // Set value to 'Ja' or 'Nee'
+                                    },
+                                })
+                            } catch (error) {
+                                console.error('Error in onChange:', error);
+                            }
+                        }}
                         />
 
                         <label htmlFor="houseVisitToggle" className="toggle-slider"></label>
@@ -319,7 +324,7 @@ const AddMove = ({ relationData, onClose, handleInputChange, handleAddMove, fetc
                             <input
                                 type="date"
                                 name="planningDetails.visitDate"
-                                value={newMove.planningDetails?.visitDate.split('T')[0] || ''}
+                                value={newMove.planningDetails?.visitDate ? newMove.planningDetails?.visitDate.split('T')[0] : ''}
                                 onChange={handleInputChange}
                             />
                             <select

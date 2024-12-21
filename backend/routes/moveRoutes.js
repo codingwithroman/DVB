@@ -43,34 +43,67 @@ router.post('/verhuizingen', auth, async (req, res) => {
 
         const calendar = google.calendar({ version: 'v3', auth: oAuth2Client });
         
-        const startDateTime = combineDateAndTime(move.planningDetails.moveDate, move.planningDetails.moveTime);
-        const endDateTime = combineDateAndTime(
+        // Create Move Event
+        if (move.planningDetails.moveDate && move.planningDetails.moveTime && move.planningDetails.moveDuration) {
+            const startDateTime = combineDateAndTime(move.planningDetails.moveDate, move.planningDetails.moveTime);
+            const endDateTime = combineDateAndTime(
             move.planningDetails.moveDate,
             calculateEndTime(move.planningDetails.moveTime, move.planningDetails.moveDuration)
         );
+            
+            const moveEvent = {
+                summary: move.cubicMeters ? (`Verhuizing ${move.relationName} ${move.cubicMeters}m³`) : (`Verhuizing ${move.relationName}`),
+                description: move.notes || 'No additional notes.',
+                location: `${move.startingAddress.address}, ${move.startingAddress.postcode} ${move.startingAddress.city}`,
+                start: {
+                    dateTime: startDateTime.toISOString(),
+                    timeZone: 'Europe/Amsterdam',
+                },
+                end: {
+                    dateTime: endDateTime.toISOString(),
+                    timeZone: 'Europe/Amsterdam',
+                },
+            };
 
-        const event = {
-            summary: `Move for ${move.relationName}`,
-            description: move.notes || 'No additional notes.',
-            start: {
-                dateTime: startDateTime.toISOString(),
-                timeZone: 'Europe/Amsterdam',
-            },
-            end: {
-                dateTime: endDateTime.toISOString(),
-                timeZone: 'Europe/Amsterdam',
-            },
-        };
+            console.log('Google Calendar Event data:', moveEvent);
 
-        console.log('Google Calendar Event data:', event);
+            const createdMoveEvent = await calendar.events.insert({
+                calendarId: 'primary',
+                resource: moveEvent,
+            });
+            console.log('Google Calendar Event created:', createdMoveEvent.data); 
+            move.planningDetails.moveEventId = createdMoveEvent.data.id;
+        }
 
-        const calendarEvent = await calendar.events.insert({
-            calendarId: 'primary',
-            resource: event,
-        });
-        console.log('Google Calendar Event created:', calendarEvent.data); 
+        // Create Visit Event
+        if (move.planningDetails.houseVisit === 'Ja') {
+            const visitStartDateTime = combineDateAndTime(move.planningDetails.visitDate, move.planningDetails.visitTime);
+            const visitEndDateTime = new Date(visitStartDateTime.getTime() + 30 * 60 * 1000);
 
-        move.planningDetails.moveEventId = calendarEvent.data.id;
+            const visitEvent = {
+                summary: `Bezichtiging ${move.relationName}`,
+                description: move.notes || 'no notes',
+                location: `${move.startingAddress.address}, ${move.startingAddress.postcode} ${move.startingAddress.city}`,
+                colorId: 9,
+                start: {
+                    dateTime: visitStartDateTime.toISOString(),
+                    timeZone: 'Europe/Amsterdam',
+                },
+                end: {
+                    dateTime: visitEndDateTime.toISOString(),
+                    timeZone: 'Europe/Amsterdam',
+                },
+            };
+
+            const createdVisitEvent = await calendar.events.insert({
+                calendarId: 'primary',
+                resource: visitEvent,
+            });
+            console.log('Visit Event created:', createdVisitEvent.data);
+            move.planningDetails.visitEventId = createdVisitEvent.data.id;
+        }
+
+
         await move.save();
         
         res.status(201).json({ message: "Move added successfully", move });
