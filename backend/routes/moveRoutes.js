@@ -160,6 +160,7 @@ router.put('/verhuizingen/:id', auth, async (req, res) => {
             runValidators: true,
         });
 
+        // in existing move item: create new google calendar MOVE event or update existing MOVE event
         if (updatedMove.planningDetails.moveDate && updatedMove.planningDetails.moveTime && updatedMove.planningDetails.moveDuration) {
             const startDateTime = combineDateAndTime(updatedMove.planningDetails.moveDate, updatedMove.planningDetails.moveTime);
             const endDateTime = combineDateAndTime(
@@ -202,6 +203,47 @@ router.put('/verhuizingen/:id', auth, async (req, res) => {
                 await updatedMove.save();
             }
         }
+
+        // in existing move item: create new google calendar VISIT event or update existing VISIT event
+        if (updatedMove.planningDetails.houseVisit === 'Ja') {
+            const visitStartDateTime = combineDateAndTime(updatedMove.planningDetails.visitDate, updatedMove.planningDetails.visitTime);
+            const visitEndDateTime = new Date(visitStartDateTime.getTime() + 30 * 60 * 1000);
+
+            const visitEvent = {
+                summary: `Bezichtiging ${updatedMove.relationName}`,
+                description: updatedMove.notes || 'no notes',
+                location: `${updatedMove.startingAddress.address}, ${updatedMove.startingAddress.postcode} ${updatedMove.startingAddress.city}`,
+                colorId: 9,
+                start: {
+                    dateTime: visitStartDateTime.toISOString(),
+                    timeZone: 'Europe/Amsterdam',
+                },
+                end: {
+                    dateTime: visitEndDateTime.toISOString(),
+                    timeZone: 'Europe/Amsterdam',
+                },
+            };
+
+            if (updatedMove.planningDetails.visitEventId) {
+                // Update the existing Google Calendar event
+                await calendar.events.update({
+                    calendarId: 'primary',
+                    eventId: updatedMove.planningDetails.visitEventId,
+                    resource: visitEvent,
+                });
+            } else {
+                // Create a new Google Calendar event
+                const createdVisitEvent = await calendar.events.insert({
+                    calendarId: 'primary',
+                    resource: visitEvent,
+                });
+
+                // Save the new event ID in the database
+                updatedMove.planningDetails.visitEventId = createdVisitEvent.data.id;
+                await updatedMove.save();
+            }
+        }
+
 
         res.json(updatedMove);
     } catch (err) {
