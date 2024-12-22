@@ -147,29 +147,69 @@ router.get('/verhuizingen', auth, async (req, res) => {
 router.put('/verhuizingen/:id', auth, async (req, res) => {
     try {
         const { id } = req.params;
-        const { relationName, planningDetails, startingAddress, destinationAddress, cubicMeters, extraServices, notes } = req.body;
+        const updatedMoveData = req.body;
 
-        const updatedMove = await Move.findByIdAndUpdate(
-            id,
-            { 
-                $set: {
-                    relationName, 
-                    planningDetails,
-                    startingAddress, 
-                    destinationAddress, 
-                    cubicMeters, 
-                    extraServices,
-                    notes,
-                }
-            },
-            { new: true, runValidators: true } // Return the updated document
-        );
+        const tokens = JSON.parse(fs.readFileSync('token.json'));
+        oAuth2Client.setCredentials(tokens);
+
+        const calendar = google.calendar({ version: 'v3', auth: oAuth2Client });
+
+        // Update the move in the database first
+        const updatedMove = await Move.findByIdAndUpdate(id, updatedMoveData, {
+            new: true,
+            runValidators: true,
+        });
+
+        if (updatedMove.planningDetails.moveDate && updatedMove.planningDetails.moveTime && updatedMove.planningDetails.moveDuration) {
+            const startDateTime = combineDateAndTime(updatedMove.planningDetails.moveDate, updatedMove.planningDetails.moveTime);
+            const endDateTime = combineDateAndTime(
+                updatedMove.planningDetails.moveDate,
+                calculateEndTime(updatedMove.planningDetails.moveTime, updatedMove.planningDetails.moveDuration)
+            );
+
+            const eventDetails = {
+                summary: updatedMove.cubicMeters
+                    ? `Verhuizing ${updatedMove.relationName} ${updatedMove.cubicMeters}m³`
+                    : `Verhuizing ${updatedMove.relationName}`,
+                description: updatedMove.notes || 'No additional notes.',
+                location: `${updatedMove.startingAddress.address}, ${updatedMove.startingAddress.postcode} ${updatedMove.startingAddress.city}`,
+                start: {
+                    dateTime: startDateTime.toISOString(),
+                    timeZone: 'Europe/Amsterdam',
+                },
+                end: {
+                    dateTime: endDateTime.toISOString(),
+                    timeZone: 'Europe/Amsterdam',
+                },
+            };
+
+            if (updatedMove.planningDetails.moveEventId) {
+                // Update the existing Google Calendar event
+                await calendar.events.update({
+                    calendarId: 'primary',
+                    eventId: updatedMove.planningDetails.moveEventId,
+                    resource: eventDetails,
+                });
+            } else {
+                // Create a new Google Calendar event
+                const createdEvent = await calendar.events.insert({
+                    calendarId: 'primary',
+                    resource: eventDetails,
+                });
+
+                // Save the new event ID in the database
+                updatedMove.planningDetails.moveEventId = createdEvent.data.id;
+                await updatedMove.save();
+            }
+        }
 
         res.json(updatedMove);
     } catch (err) {
+        console.error('Error updating move:', err);
         res.status(400).send({ error: 'Error updating move', details: err });
     }
 });
+
 
 // Delete a move
 router.delete('/verhuizingen/:id', auth, async (req, res) => {

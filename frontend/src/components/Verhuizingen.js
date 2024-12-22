@@ -95,23 +95,23 @@ const Verhuizingen = () => {
             return;
         }
 
+        const sanitizedMove = {
+            ...newMove,
+            planningDetails: newMove.planningDetails || { moveDate: '', moveTime: '', moveDuration: '', houseVisit: '', visitDate: '', visitTime: '' },
+            startingAddress: newMove.startingAddress || { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
+            destinationAddress: newMove.destinationAddress || { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
+        };
+
         const token = localStorage.getItem('token');
         try {
             // Ensure startingAddress and destinationAddress are valid objects
             if (isEditing) {
-                await axios.put(`http://localhost:5000/api/verhuizingen/${newMove._id}`, newMove, {
+                await axios.put(`http://localhost:5000/api/verhuizingen/${newMove._id}`, sanitizedMove, {
                     headers: {
                         Authorization: `Bearer ${token}`,
                     },
                 });
             } else {
-                const sanitizedMove = {
-                    ...newMove,
-                    planningDetails: newMove.planningDetails || { moveDate: '', moveTime: '', moveDuration: '', houseVisit: '', visitDate: '', visitTime: '' },
-                    startingAddress: newMove.startingAddress || { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
-                    destinationAddress: newMove.destinationAddress || { address: '', postcode: '', city: '', floor: '', stairsOrElevator: '' },
-                };
-        
                 await axios.post('http://localhost:5000/api/verhuizingen', sanitizedMove, {
                     headers: {
                         Authorization: `Bearer ${token}`,
@@ -120,7 +120,8 @@ const Verhuizingen = () => {
             }
             
     
-            // Reset modal state
+            // Reset state after submission
+            setIsEditing(false);
             setShowAddRelation(false);
     
             // Reset newMove to default
