@@ -4,11 +4,45 @@ import './Dashboard.css';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import Header from './Header';
+import useAuth from './useAuth';
+// import MovesByMonthChart from './barChart';
+import TestChart from './barChart';
+
 
 const Dashboard = () => {
     const [message, setMessage] = useState('');
     const [firstName, setFirstName] = useState('');
     const navigate = useNavigate();
+    const [moves, setMoves] = useState([]);
+    const [relations, setRelations] = useState([]);
+
+    useAuth();
+
+    const fetchRelations = async () => {
+        const response = await axios.get('http://localhost:5000/klanten', {
+            headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+        });
+
+        const sortedRelations = response.data.sort((a, b) => new Date(b.AddDatum) - new Date(a.AddDatum));
+
+        setRelations(sortedRelations);
+    };
+
+    const formatDate = (dateString) => {
+        if (!dateString) return '-'; // Handle cases where moveDate is missing
+    
+        const date = new Date(dateString);
+    
+        const formatter = new Intl.DateTimeFormat('nl-NL', {
+            weekday: 'long', // Full day name (e.g., "woensdag")
+            day: 'numeric',  // Numeric day (e.g., "1")
+            month: 'long',   // Full month name (e.g., "januari")
+        });
+    
+        return formatter.format(date);
+    };
 
     useEffect(() => {
         const storedFirstName = localStorage.getItem('firstName');
@@ -34,13 +68,75 @@ const Dashboard = () => {
                     navigate('/'); // Redirect on failure
                 });
         }
+
+        const fetchMoves = async () => {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await axios.get('http://localhost:5000/api/verhuizingen', {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+                console.log('Fetched moves from API:', response.data);
+                
+                const sortedMoves = response.data.sort((a, b) => new Date(a.planningDetails.moveDate) - new Date(b.planningDetails.moveDate));
+                console.log('Sorted Moves:', sortedMoves);
+
+                setMoves(sortedMoves);
+
+            } catch (error) {
+                console.error('Error fetching moves:', error);
+            }
+        };
+
+        fetchMoves();
+        fetchRelations();
     }, [navigate]);
+
+
+
+
+
+
 
     return (
     <div>
         <Header />
         <div className='dashboard-wrapper'>
-            <div class="dashboard-content">{firstName ? <h2 className='welcome'>Hey daar, {firstName}!</h2> : <h2>Hey daar!</h2> }</div>
+            <div class="dashboard-content">
+                {firstName ? <h2 className='welcome'>Hey daar, {firstName}!</h2> : <h2>Hey daar!</h2> }
+                <div className='moves-upcoming dashboard-cards'>
+                    <div class="dashboard-cards-header">
+                        <h3 className='dashboard-cards-titles'>Aankomende Verhuizingen</h3>
+                    </div>
+                    <table className='dashboard-table'>
+                        {moves.slice(0, 4).map((move) => (
+                            <tr key={move._id}>
+                                <td>{move.relationName}</td>
+                                <td>{move.cubicMeters} m³</td>
+                                <td>{formatDate(move.planningDetails.moveDate)}</td>
+                            </tr>
+                        ))}
+                    </table>
+                </div>
+                <div className='relations-recent dashboard-cards'>
+                    <div class="dashboard-cards-header">
+                        <h3 className='dashboard-cards-titles'>Laatst Toegevoegde Relaties</h3>
+                    </div>
+                    <table className='dashboard-table'>
+                        {relations.slice(0, 4).map((relation) => (
+                            <tr>
+                                <td>{relation.Bedrijf}</td>
+                                <td>{relation.Adres}</td>
+                                <td>{relation.Plaats}</td>
+                            </tr>
+                        ))}
+                    </table>
+                </div>
+                <div className='moves-bar dashboard-cards'>
+                    {/* <TestChart /> */}
+                </div>
+            </div>
         </div>
     </div>
     );

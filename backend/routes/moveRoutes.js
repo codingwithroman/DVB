@@ -257,11 +257,55 @@ router.put('/verhuizingen/:id', auth, async (req, res) => {
 router.delete('/verhuizingen/:id', auth, async (req, res) => {
     try {
         const { id } = req.params;
+
+        // Fetch the move to get event IDs before deleting it
+        const move = await Move.findById(id);
+        if (!move) {
+            return res.status(404).json({ error: 'Move not found' });
+        }
+
+        // Load Google Calendar API credentials
+        const tokens = JSON.parse(fs.readFileSync('token.json'));
+        oAuth2Client.setCredentials(tokens);
+
+        const calendar = google.calendar({ version: 'v3', auth: oAuth2Client });
+
+        // Function to delete a Google Calendar event
+        const deleteEvent = async (eventId) => {
+            try {
+                await calendar.events.delete({
+                    calendarId: 'primary',
+                    eventId: eventId,
+                });
+                console.log(`Event with ID ${eventId} deleted successfully.`);
+            } catch (error) {
+                if (error.code === 404) {
+                    console.log(`Event with ID ${eventId} not found. It might have already been deleted.`);
+                } else {
+                    throw new Error(`Failed to delete event with ID ${eventId}: ${error.message}`);
+                }
+            }
+        };
+
+        // Delete MOVE event if it exists
+        if (move.planningDetails.moveEventId) {
+            await deleteEvent(move.planningDetails.moveEventId);
+        }
+
+        // Delete VISIT event if it exists
+        if (move.planningDetails.visitEventId) {
+            await deleteEvent(move.planningDetails.visitEventId);
+        }
+
+        // Delete the move from the database
         await Move.findByIdAndDelete(id);
-        res.json({ message: 'Move deleted successfully' });
+
+        res.json({ message: 'Move and associated events deleted successfully' });
     } catch (err) {
-        res.status(400).send({ error: 'Error deleting move', details: err });
+        console.error('Error deleting move:', err);
+        res.status(400).send({ error: 'Error deleting move', details: err.message });
     }
 });
+
 
 module.exports = router;

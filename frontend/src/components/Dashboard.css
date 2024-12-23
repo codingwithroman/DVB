@@ -2,16 +2,77 @@
     height: 100vh;
     background-color: #191919;
     color: white;
-    margin-top: 7rem;
+    margin-top: 8rem;    
+}
+
+
+.dashboard-content {
+    margin: 2rem 6rem;
+    border-radius: 15px;
+    display: grid;
+    grid-template: 
+        "w w" auto
+        "v r" auto
+        ". ." 1fr / 1fr 1fr;
+    height: calc(100% - 14rem);
+    gap: 3rem;
+}
+
+.dashboard-cards-header {
+    background-color: #8a4bff7c;
+    border-radius: 15px 15px 0 0;
+    display: flex;
+
+    h3 {
+        padding: 1.2rem;
+        color: rgb(235, 235, 235);
+        font-size: 1.2rem;
+        font-weight: 500;
+    }
 }
 
 .welcome {
+    grid-area: w;
     color: rgb(226, 226, 226);
 }
 
-/* .dashboard-content {
-    margin: 2rem;
-    border: 1px solid #5900ff59;
+.dashboard-cards {
+    background-color: #252525;
     border-radius: 15px;
-    height: 100vh;
-} */
+
+    tr:last-child td {
+        border-bottom: none;
+        
+    }
+}
+
+.moves-upcoming {
+    grid-area: v;
+    
+}
+
+.relations-recent {
+    grid-area: r;
+}
+
+.dashboard-table {
+    margin-top: 0;
+    padding-top: 0.5rem;
+    td {
+        padding: 1.1rem;
+        color: lightgray;
+    }
+    tr:hover {
+        background-color: rgb(51, 51, 51);
+    }
+}
+
+/* Style the bottom-left corner */
+.dashboard-table tr:last-child td:first-child {
+    border-bottom-left-radius: 15px;
+}
+
+/* Style the bottom-right corner */
+.dashboard-table tr:last-child td:last-child {
+    border-bottom-right-radius: 15px;
+}
