@@ -8,6 +8,9 @@ import useAuth from './useAuth';
 // import MovesByMonthChart from './barChart';
 import TestChart from './barChart';
 
+import { Chart as ChartJS } from "chart.js/auto";
+import { Bar } from "react-chartjs-2";
+
 
 const Dashboard = () => {
     const [message, setMessage] = useState('');
@@ -94,7 +97,14 @@ const Dashboard = () => {
     }, [navigate]);
 
 
-
+    const moveCountsByMonth = new Array(12).fill(0); // Initialize with zeros
+    moves.forEach((move) => {
+        const moveDate = move.planningDetails.moveDate;
+        if (moveDate) {
+            const monthIndex = new Date(moveDate).getMonth(); // Get month as 0-11
+            moveCountsByMonth[monthIndex]++;
+        }
+    });
 
 
 
@@ -135,6 +145,75 @@ const Dashboard = () => {
                 </div>
                 <div className='moves-bar dashboard-cards'>
                     {/* <TestChart /> */}
+                    <Bar
+                        data={{
+                            labels: [
+                                'January', 'February', 'March', 'April', 'May', 'June', 
+                                'July', 'August', 'September', 'October', 'November', 'December'
+                            ],
+                            datasets: [
+                                {
+                                    label: "Totaal Aantal Verhuizingen",
+                                    data: moveCountsByMonth,
+                                    borderWidth: 2,
+                                    backgroundColor: '#8a4bff7c',
+                                    borderColor: '#8a4bff',
+                                    hoverBackgroundColor: '#8a4bff',
+                                },
+                            ],
+                        }}
+                        options={{
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    position: 'top',
+                                    labels: {
+                                        color: '#ffffff', // Light text for dark theme
+                                        font: {
+                                            family: 'Inter, Arial, sans-serif',
+                                            size: 12,
+                                        },
+                                    },
+                                },
+                            },
+                            scales: {
+                                x: {
+                                    grid: {
+                                        color: 'rgba(255, 255, 255, 0.1)', // Subtle gridlines
+                                    },
+                                    ticks: {
+                                        color: '#ffffff',
+                                        font: {
+                                            family: 'Inter, Arial, sans-serif',
+                                            size: 12,
+                                        },
+                                    },
+                                },
+                                y: {
+                                    grid: {
+                                        color: 'rgba(255, 255, 255, 0.1)', // Subtle gridlines
+                                    },
+                                    ticks: {
+                                        color: '#ffffff',
+                                        stepSize: 1,
+                                        font: {
+                                            family: 'Inter, Arial, sans-serif',
+                                            size: 12,
+                                        },
+                                    },
+                                },
+                            },
+                            layout: {
+                                padding: 20,
+                            },
+                            elements: {
+                                bar: {
+                                    borderRadius: 4, // Rounded bar edges for a modern look
+                                },
+                            },
+                        }}
+                    />
                 </div>
             </div>
         </div>

@@ -2,12 +2,12 @@
     height: 100vh;
     background-color: #191919;
     color: white;
-    margin-top: 8rem;    
+    margin-top: 2rem;    
 }
 
 
 .dashboard-content {
-    margin: 2rem 6rem;
+    margin: 2rem 8rem;
     border-radius: 15px;
     display: grid;
     grid-template: 
@@ -34,6 +34,9 @@
 .welcome {
     grid-area: w;
     color: rgb(226, 226, 226);
+    z-index: 1001;
+    position: relative;
+    margin-bottom: 2rem;
 }
 
 .dashboard-cards {
@@ -75,4 +78,8 @@
 /* Style the bottom-right corner */
 .dashboard-table tr:last-child td:last-child {
     border-bottom-right-radius: 15px;
+}
+
+.moves-bar {
+    padding: 1rem;
 }
